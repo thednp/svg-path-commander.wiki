@@ -46,7 +46,7 @@ let mySVGPCString = new SVGPathCommander(pathString)
                   .toString();
 ```
 
-# Examples for Main Methods
+# Main Methods Examples
 
 ```js
 // reuse same init object to call different methods

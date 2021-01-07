@@ -1,3 +1,7 @@
 # Welcome to the SVGPathCommander wiki!
 
 Sections:
+* [NPM Installation Guide](https://github.com/thednp/svg-path-commander/wiki/NPM)
+* [CDN Link](https://github.com/thednp/svg-path-commander/wiki/CDN)
+* [Usage Guidelines](https://github.com/thednp/svg-path-commander/wiki/Usage)
+* [JavaScript API](https://github.com/thednp/svg-path-commander/wiki/JavaScript-API)

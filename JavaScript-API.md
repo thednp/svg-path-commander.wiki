@@ -11,3 +11,7 @@ The **SVGPathCommander** construct comes with instance methods you can call, int
 * ***.flipX()*** - will call the above `transform()` method to apply a 180deg rotation on the X axis;
 * ***.flipY()*** - will call the above `transform()` method to apply a 180deg rotation on the Y axis;
 * ***.toString()*** - will return the `pathString` of the current `pathArray` stored in the `instance.segments` object.
+
+# Instance Options
+* `round` *Boolean* - option to enable/disable value rounding for the processing output; the default value is *TRUE*
+* `decimals` *Number* - option to set a certain amount of decimals to round values to; the default value is *3*

@@ -46,9 +46,8 @@ let mySVGPCString = new SVGPathCommander(pathString)
                   .toString();
 ```
 
-# Main Methods
+# Examples for Main Methods
 
-**Examples**
 ```js
 // reuse same init object to call different methods
 // for instance convert to ABSOLUTE and return the initialization object
@@ -79,12 +78,8 @@ mySVGPCInit.transform({skew:25}).toString()
 ```
 
 
-# Instance Options
+# Instance Options Example
 
-* `round` *Boolean* - option to enable/disable value rounding for the processing output; the default value is *TRUE*
-* `decimals` *Number* - option to set a certain amount of decimals to round values to; the default value is *3*
-
-**Example**
 ```js 
 // disable rounding values
 let mySVGPath = new SVGPathCommander('M0 0L0 0', { round: 0 })

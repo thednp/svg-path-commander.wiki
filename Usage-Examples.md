@@ -46,8 +46,7 @@ let mySVGPCString = new SVGPathCommander(pathString)
                   .toString();
 ```
 
-
-
+# Main Methods
 
 **Examples**
 ```js

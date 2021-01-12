@@ -28,9 +28,6 @@ let mySVGPCInit = new SVGPathCommander(pathString).flipX().toString();
 # Node.js
 
 ```js
-// for node.js, you also need to bring DOMMatrix shim
-const DOMMatrix = require('dommatrix');
-
 // import the constructor
 const SVGPathCommander = require('svg-path-commander');
 

@@ -3,5 +3,5 @@
 Sections:
 * [NPM Installation Guide](https://github.com/thednp/svg-path-commander/wiki/NPM)
 * [CDN Link](https://github.com/thednp/svg-path-commander/wiki/CDN)
-* [Usage Guidelines](https://github.com/thednp/svg-path-commander/wiki/Usage)
+* [Usage Guidelines](https://github.com/thednp/svg-path-commander/wiki/Usage-Examples)
 * [JavaScript API](https://github.com/thednp/svg-path-commander/wiki/JavaScript-API)

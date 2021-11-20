@@ -167,19 +167,19 @@ Most of these tools are already exported to global and are listed below.
 When using the distribution files, type in "SVGPathCommander." in your browser console and have a look, there are a wide range of tools to play with. 
 Here are some notable utilities:
 
-* `SVGPathCommander.parsePathString(pathString,decimals)` - returns a *pathArray* which is used by all of ***SVGPathCommander*** processing tools;
-* `SVGPathCommander.pathToAbsolute(pathString|pathArray,decimals)` - returns a new *pathArray* having all path commands as **absolute** coordinates;
-* `SVGPathCommander.pathToRelative(pathString|pathArray,decimals)` - returns a new *pathArray* having all path commands as **relative** coordinates;
-* `SVGPathCommander.pathToCurve(pathString|pathArray,decimals)` - returns a new *pathArray* having all path commands converted to cubicBezier (`C`) and absolute values;
+* `SVGPathCommander.parsePathString(pathString)` - returns a *pathArray* which is used by all of ***SVGPathCommander*** processing tools;
+* `SVGPathCommander.pathToAbsolute(pathString|pathArray)` - returns a new *pathArray* having all path commands as **absolute** coordinates;
+* `SVGPathCommander.pathToRelative(pathString|pathArray)` - returns a new *pathArray* having all path commands as **relative** coordinates;
+* `SVGPathCommander.pathToCurve(pathString|pathArray)` - returns a new *pathArray* having all path commands converted to cubicBezier (`C`) and absolute values;
 * `SVGPathCommander.pathToString(pathArray)` - converts any *pathArray* to string and returns it;
 * `SVGPathCommander.clonePath(pathArray)` - returns a **deep clone** of a *pathArray*, which is the result of any of the above functions;
-* `SVGPathCommander.roundPath(pathArray,decimals)` - returns a new *pathArray* with all float path command values rounded to 3 decimals by default, or provide a number to be used as the amount of decimals to round values to;
-* `SVGPathCommander.reversePath(pathString|pathArray,decimals)` - returns a new *pathArray* with all path commands having absolute values and in reverse order, but only for a single M->Z shape, for paths having sub-path(s) you need to use the **SVGPathCommander** constructor itself;
-* `SVGPathCommander.optimizePath(pathArray,decimals)` - returns a new *pathArray* with all segments that have the shortest strings from either absolute or relative `pathArray` segments;
-* `SVGPathCommander.transformPath(pathArray,transformObject,decimals)` - returns a new *pathArray* with all segments transformed according to the properties defined in the `transformObject`;
-* `SVGPathCommander.normalizePath(pathString|pathArray,decimals)` - returns a new *pathArray* with all shorthand path command segments such as `S`, `T` are converted to `C` and `Q` respectively, `V` and `H` to `L`, all in absolute values; the utility is used by `pathToCurve` and `reversePath`;
-* `SVGPathCommander.getDrawDirection(pathArray,decimals)` - converts the **pathArray** to curve and returns **TRUE** if a shape draw direction is **clockwise**, it *should work* for shapes with sub-paths, but it might skew your results, so make sure you split your path and test each subpath separatelly;
-* `SVGPathCommander.getPathBBox(pathArray,decimals)` - converts the **pathArray** to curve and returns the bounding box of a shape in the form of the following object: `{x1,y1, x2,y2, width,height, cx,cy}`, where *cx* &amp; *cy* are the shape's center point; for faster processing, you might want to split the path with subpaths and return the bounding box you know is the largest;
-* `SVGPathCommander.getPathLength(pathArray,decimals)` - converts the **pathArray** to curve and returns the total length of the shape; this is equivalent to `SVGPathElement.prototype.getTotalLength()` and should work in Node.js;
-* `SVGPathCommander.getPointAtLength(pathArray,decimals)` - converts the **pathArray** to curve and looks into each segment and returns an `{x,y}` object;
+* `SVGPathCommander.roundPath(pathArray, decimals)` - returns a new *pathArray* with all float path command values rounded to 3 decimals by default, or provide a number to be used as the amount of decimals to round values to;
+* `SVGPathCommander.reversePath(pathString|pathArray)` - returns a new *pathArray* with all path commands having absolute values and in reverse order, but only for a single M->Z shape, for paths having sub-path(s) you need to use the **SVGPathCommander** constructor itself;
+* `SVGPathCommander.optimizePath(pathArray)` - returns a new *pathArray* with all segments that have the shortest strings from either absolute or relative `pathArray` segments;
+* `SVGPathCommander.transformPath(pathArray,transformObject)` - returns a new *pathArray* with all segments transformed according to the properties defined in the `transformObject`;
+* `SVGPathCommander.normalizePath(pathString|pathArray)` - returns a new *pathArray* with all shorthand path command segments such as `S`, `T` are converted to `C` and `Q` respectively, `V` and `H` to `L`, all in absolute values; the utility is used by `pathToCurve` and `reversePath`;
+* `SVGPathCommander.getDrawDirection(pathArray)` - converts the **pathArray** to curve and returns **TRUE** if a shape draw direction is **clockwise**, it *should work* for shapes with sub-paths, but it might skew your results, so make sure you split your path and test each subpath separatelly;
+* `SVGPathCommander.getPathBBox(pathArray)` - converts the **pathArray** to curve and returns the bounding box of a shape in the form of the following object: `{x1,y1, x2,y2, width,height, cx,cy}`, where *cx* &amp; *cy* are the shape's center point; for faster processing, you might want to split the path with subpaths and return the bounding box you know is the largest;
+* `SVGPathCommander.getPathLength(pathArray)` - converts the **pathArray** to curve and returns the total length of the shape; this is equivalent to `SVGPathElement.prototype.getTotalLength()` and should work in Node.js;
+* `SVGPathCommander.getPointAtLength(pathArray)` - converts the **pathArray** to curve and looks into each segment and returns an `{x,y}` object;
 * `SVGPathCommander.splitPath(pathString)` - returns an *Array* of sub-path strings.

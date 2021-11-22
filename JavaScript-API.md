@@ -20,6 +20,8 @@ The **SVGPathCommander** construct comes with instance methods you can call, int
 
 When using the distribution files, type in "SVGPathCommander." in your browser console and have a look, there are a wide range of tools to play with. Here are some notable utilities:
 
+* `SVGPathCommander.isValidPath(pathString)` - checks if a path string is valid;
+* `SVGPathCommander.shapeToPath(element)` - replaces `<line>`, `<polyline>`, `<polygon>`, `<rect>`, `<ellipse>`, `<circle>` or `<glyph>` shape with `<path>` shape; the newly create `<path>` element keeps all non-specific attributes like `class`, `fill`, etc.;
 * `SVGPathCommander.parsePathString(pathString)` - returns a *pathArray* which is used by all of ***SVGPathCommander*** processing tools;
 * `SVGPathCommander.pathToAbsolute(pathString|pathArray)` - returns a new *pathArray* having all path commands as **absolute** coordinates;
 * `SVGPathCommander.pathToRelative(pathString|pathArray)` - returns a new *pathArray* having all path commands as **relative** coordinates;

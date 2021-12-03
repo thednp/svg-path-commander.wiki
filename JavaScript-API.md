@@ -13,8 +13,8 @@ The **SVGPathCommander** construct comes with instance methods you can call, int
 * ***.toString()*** - will return the `pathString` of the current `pathArray` stored in the `instance.segments` object.
 
 # Instance Options
-* `round` *Boolean* - option to enable/disable value rounding for the processing output; the default value is *TRUE*
-* `decimals` *Number* - option to set a certain amount of decimals to round values to; the default value is *3*
+* `round` *Number | Boolean* - option to enable/disable value rounding for the processing output; the default value is *TRUE*
+* `origin` *[Number, Number, Number]* - option to set a transform origin for transformations; if not provided, the script will compute the shape `pathBBox` and set this option to `50% 50% 100%` values of the shape `width height width` values of the `pathBBox`
 
 # Static Methods
 

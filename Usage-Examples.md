@@ -15,7 +15,8 @@ let mySVGPCInit = new SVGPathCommander(pathString);
 returns => {
   pathValue: 'M0 0l50 0l50 50z',
   segments: [ ['M',0,0], ['l',50,0], ['l',50,50], ['z'] ],
-  round: 3
+  round: 3,
+  origin: [50, 25, 125]
 }
 */
 
@@ -53,6 +54,9 @@ mySVGPCInit.toAbsolute()
 // or convert to RELATIVE and return the string path directly
 mySVGPCInit.toRelative().toString()
 
+// or convert to CURVE and return the string path directly
+mySVGPCInit.toCurve().toString()
+
 // reverse and return the string path
 mySVGPCInit.reverse().toString()
 
@@ -79,13 +83,13 @@ mySVGPCInit.transform({skew:25}).toString()
 
 ```js 
 // disable rounding values
-let mySVGPath = new SVGPathCommander('M0 0L0 0', { round: 0 })
+let mySVGPath = new SVGPathCommander('M0 0L0 0', { round: false })
 
 // OR set a certain amount of decimals
-let mySVGPath = new SVGPathCommander('M0 0L0 0', { decimals: 4 })
+let mySVGPath = new SVGPathCommander('M0 0L0 0', { round: 9 })
 
 // Apply a 45deg rotation on Z axis and use a custom transform origin 
-let mySVGPath = new SVGPathCommander( 'M0 0L0 0')
+let mySVGPath = new SVGPathCommander( 'M0 0L50 0' )
                     .transform({ rotate:[0,0,45], origin: [25,25] }) 
 ```
 
@@ -153,6 +157,8 @@ Keep in mind that paths with sub-paths may skew your result, you may want to spl
 
 In most cases, you can import only the tools you need, without importing the entire library.
 
+## All utilities are modules
+
 **Example**
 ```js
 import pathToAbsolute from 'svg-path-commander/src/convert/pathToAbsolute.js'
@@ -160,4 +166,26 @@ import pathToString from 'svg-path-commander/src/convert/pathToString.js'
 
 let mySVGAbsolutePath = pathToString(pathToAbsolute(pathString))
 ```
-Most of these tools are already exported to global and are part of the [Static Methods](https://github.com/thednp/svg-path-commander/wiki/JavaScript-API#static-methods).
+Most important of these tools are already exported to global and are part of the [Static Methods](https://github.com/thednp/svg-path-commander/wiki/JavaScript-API#static-methods).
+
+## Convert Shape To Path
+You can convert any shape to `<path>` via the `SVGPathCommander.shapeToPath({source: Element | attributes, replace: boolean}) => SVGPathElement` static method.
+
+```js
+// convert a shape to `<path>` and transfer all non-specific attributes
+const circle = document.getElementById('myCircle');
+SVGPathCommander.shapeToPath(circle, true);
+
+// alternatively you can create <path> from specific attributes
+const myRectAttr = {
+  type: 'rect',
+  x: 25,
+  y: 25,
+  width: 50,
+  height: 50,
+  rx: 5
+};
+
+const myRectPath = SVGPathCommander.shapeToPath(myRectAttr);
+document.getElementById('mySVG').append(myRectPath);
+```

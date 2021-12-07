@@ -155,11 +155,8 @@ Keep in mind that paths with sub-paths may skew your result, you may want to spl
 
 # Advanced Usage
 
-In most cases, you can import only the tools you need, without importing the entire library.
+In most cases, you can import only the tools you need, without importing the entire library. All utilities are modules with proper TypeScript definitions.
 
-## All utilities are modules
-
-**Example**
 ```js
 import pathToAbsolute from 'svg-path-commander/src/convert/pathToAbsolute.js'
 import pathToString from 'svg-path-commander/src/convert/pathToString.js'
@@ -168,8 +165,9 @@ let mySVGAbsolutePath = pathToString(pathToAbsolute(pathString))
 ```
 Most important of these tools are already exported to global and are part of the [Static Methods](https://github.com/thednp/svg-path-commander/wiki/JavaScript-API#static-methods).
 
-## Convert Shape To Path
-You can convert any shape to `<path>` via the `SVGPathCommander.shapeToPath({source: Element | attributes, replace: boolean}) => SVGPathElement` static method.
+
+# Convert Shape To Path
+You can convert any shape to `<path>` via the `SVGPathCommander.shapeToPath()` static method.
 
 ```js
 // convert a shape to `<path>` and transfer all non-specific attributes

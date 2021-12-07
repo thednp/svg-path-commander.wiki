@@ -4,6 +4,7 @@ The **SVGPathCommander** construct comes with instance methods you can call, int
 
 * ***.toAbsolute()*** - will convert all path commands of a *SVGPathElement* with or without sub-path to ***absolute*** values; the absolute path is used by all other tools for specific processing;
 * ***.toRelative()*** - will convert all path commands of a shape with or without sub-path to ***relative*** values;
+* ***.toCurve()*** - will convert all segments of a *SVGPathElement* to ***cubicBezier*** segments; this method will also remove unnecessary `Z` segments;
 * ***.reverse(onlySubpath)*** - will reverse the shape draw direction by changing the order of all path segments and their coordinates; when the `onlySubpath` option is true, it will only reverse the draw direction of subpath shapes
 * ***.normalize()*** - will convert path command values to absolute and convert shorthand `S`, `T`, `H`, `V` to `C`, `Q` and `L` respectivelly;
 * ***.optimize()*** - will compute two `pathArray`s one with absolute and the other with relative values, then update the `pathArray` segments using the values that convert to shortest string;

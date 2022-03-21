@@ -1,23 +1,42 @@
-# Instance Methods
+## Instance Methods
 
 The **SVGPathCommander** construct comes with instance methods you can call, intuitive and easy to use:
 
-* ***.toAbsolute()*** - will convert all path commands of a *SVGPathElement* with or without sub-path to ***absolute*** values; the absolute path is used by all other tools for specific processing;
-* ***.toRelative()*** - will convert all path commands of a shape with or without sub-path to ***relative*** values;
-* ***.toCurve()*** - will convert all segments of a *SVGPathElement* to ***cubicBezier*** segments; this method will also remove unnecessary `Z` segments;
-* ***.reverse(onlySubpath)*** - will reverse the shape draw direction by changing the order of all path segments and their coordinates; when the `onlySubpath` option is true, it will only reverse the draw direction of subpath shapes
-* ***.normalize()*** - will convert path command values to absolute and convert shorthand `S`, `T`, `H`, `V` to `C`, `Q` and `L` respectivelly;
-* ***.optimize()*** - will try to find shorthand notation for eligible segments then will compute two `pathArray`s one with absolute and the other with relative values, then update the `pathArray` segments using the values that convert to shortest string;
-* ***.transform(transformObject)*** - will normalize all path commands and apply a 2D transformation matrix to all path commands;
-* ***.flipX()*** - will call the above `transform()` method to apply a 180deg rotation on the X axis;
-* ***.flipY()*** - will call the above `transform()` method to apply a 180deg rotation on the Y axis;
-* ***.toString()*** - will return the `pathString` of the current `pathArray` stored in the `instance.segments` object.
+### instance.toAbsolute()
+Converts all path commands of a *SVGPathElement* with or without sub-path to ***absolute*** values; the absolute path is used by all other tools for specific processing.
 
-# Instance Options
+### instance.toRelative()
+Converts all path commands of a shape with or without sub-path to ***relative*** values.
+
+### instance.toCurve()
+Will convert all segments of a *SVGPathElement* to ***cubicBezier*** segments; this method will also remove unnecessary `Z` segments.
+
+### instance.reverse(onlySubpath)
+Will reverse the shape draw direction by changing the order of all path segments and their coordinates; when the `onlySubpath` option is true, it will only reverse the draw direction of subpath shapes
+
+### instance.normalize()
+Converts path command values to absolute and convert shorthand `S`, `T`, `H`, `V` to `C`, `Q` and `L` respectively.
+
+### instance.optimize()
+Will execute an algorithm to find shorthand notation for eligible segments then will compute two `pathArray`s one with absolute and the other with relative values, then update the `pathArray` segments using the values that convert to shortest string.
+
+### instance.transform(transformObject)
+Will normalize all path commands and apply a 2D transformation matrix to all path commands.
+
+### instance.flipX()
+Will call the above `transform()` method to apply a 180deg rotation on the X axis.
+
+### instance.flipY()
+Will call the above `transform()` method to apply a 180deg rotation on the Y axis.
+
+### instance.toString()
+Will return the `pathString` of the current `pathArray` stored in the `instance.segments` object.
+
+## Instance Options
 * `round` *Number | Boolean* - option to enable/disable value rounding for the processing output; the default value is *4* but you can disable rounding the values with `round: false`
 * `origin` *[Number, Number, Number]* - option to set a transform origin for transformations; if not provided, the script will compute the shape `pathBBox` and set this option to `50% 50% 100%` values of the shape `width height width` values of the `pathBBox`
 
-# Static Methods
+## Static Methods
 
 When using the distribution files, type in "SVGPathCommander." in your browser console and have a look, there are a wide range of tools to play with. Here are some notable utilities:
 

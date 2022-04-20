@@ -1,9 +1,18 @@
 ## Instance Methods
 
-The **SVGPathCommander** construct comes with instance methods you can call, intuitive and easy to use:
+The **SVGPathCommander** class comes with most useful public methods, intuitive and easy to use:
 
-### instance.toAbsolute()
-Converts all path commands of a *SVGPathElement* with or without sub-path to ***absolute*** values; the absolute path is used by all other tools for specific processing.
+### instance.getBBox()
+Returns the path bounding box, equivalent to native `path.getBBox()`.
+
+### instance.getTotalLength()
+Returns the total path length, equivalent to native `path.getTotalLength()`.
+
+### instance.getTotalLength()
+Returns the total path length, equivalent to native `path.getTotalLength()`.
+
+### instance.getPointAtLength()
+Returns a `{x,y}` point in path stroke at a given length, equivalent to native `path.getPointAtLength()`.
 
 ### instance.toRelative()
 Converts all path commands of a shape with or without sub-path to ***relative*** values.

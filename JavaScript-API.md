@@ -39,8 +39,8 @@ Will call the above `transform()` method to apply a 180deg rotation on the Y axi
 Will return the `pathString` of the current `pathArray` stored in the `instance.segments` object.
 
 ## Instance Options
-* `round` *Number | Boolean* - option to enable/disable value rounding for the processing output; the default value is *4* but you can disable rounding the values with `round: false`
-* `origin` *[Number, Number, Number]* - option to set a transform origin for transformations; if not provided, the script will compute the shape `pathBBox` and set this option to `50% 50% 100%` values of the shape `width height width` values of the `pathBBox`
+* `round` *Number | "off"* - option to enable/disable value rounding for the processing output; the default value is *4* but you can disable rounding the values with `round: "off"`
+* `origin` *[Number, Number, Number]* - option to set a transform origin for transformations; if not provided, the script will compute the shape `pathBBox` and set this option to `50% 50% 100%` values of the shape `width height width` values of the `pathBBox`; by using an origin as an instance option, all transformations can make use of it.
 
 ## Static Methods
 

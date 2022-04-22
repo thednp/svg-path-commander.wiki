@@ -8,9 +8,6 @@ Returns the path bounding box, equivalent to native `path.getBBox()`.
 ### instance.getTotalLength()
 Returns the total path length, equivalent to native `path.getTotalLength()`.
 
-### instance.getTotalLength()
-Returns the total path length, equivalent to native `path.getTotalLength()`.
-
 ### instance.getPointAtLength()
 Returns a `{x,y}` point in path stroke at a given length, equivalent to native `path.getPointAtLength()`.
 
@@ -55,9 +52,9 @@ When using the distribution files, type in "SVGPathCommander." in your browser c
 * **SVGPathCommander.pathToAbsolute(*string* | *pathArray*)** - returns a new *pathArray* having all path commands as **absolute** coordinates;
 * **SVGPathCommander.pathToRelative(*string* | *pathArray*)** - returns a new *pathArray* having all path commands as **relative** coordinates;
 * **SVGPathCommander.pathToCurve(*string* | *pathArray*)** - returns a new *pathArray* having all path commands converted to *cubicBezierTo* (`C`) and absolute values;
-* **SVGPathCommander.pathToString(*pathArray*)** - converts any *pathArray* to string and returns it;
+* **SVGPathCommander.pathToString(*pathArray*, *round*)** - converts any *pathArray* to string and returns it, also allowing you to set the amount of decimals to round values to;
 * **SVGPathCommander.clonePath(*pathArray*)** - returns a **deep clone** of a *pathArray*, which is the result of any of the above functions;
-* **SVGPathCommander.roundPath(*pathArray*, *decimals*)** - returns a new *pathArray* with all float path command values rounded to 4 decimals by default, or provide a number to be used as the amount of decimals to round values to;
+* **SVGPathCommander.roundPath(*pathArray*, *round*)** - returns a new *pathArray* with all float path command values rounded to 4 decimals by default, or provide a number to be used as the amount of decimals to round values to; the *round* parameter allows you to disable rounding by using the value: "off";
 * **SVGPathCommander.reversePath(*string* | *pathArray*)** - returns a new *pathArray* with all path commands having absolute values and in reverse order, but only for a single M->Z shape, for paths having sub-path(s) you need to use the **SVGPathCommander** constructor itself;
 * **SVGPathCommander.optimizePath(*pathArray*)** - returns a new *pathArray* with all segments that have the shortest strings from either absolute or relative `pathArray` segments;
 * **SVGPathCommander.transformPath(*pathArray* | *string*, *transformObject*)** - returns a new *pathArray* with all segments transformed according to the properties defined in the `transformObject`;
@@ -65,7 +62,6 @@ When using the distribution files, type in "SVGPathCommander." in your browser c
 * **SVGPathCommander.getDrawDirection(*pathArray*)** - converts the *pathArray* to curve and returns *TRUE* if a shape draw direction is **clockwise**, it *should work* for shapes with sub-paths, but it might skew your results, so make sure you split your path and test each sub-path separately;
 * **SVGPathCommander.getPathBBox(*pathArray*)** - converts the *pathArray* to curve and returns the bounding box of a shape in the form of the following object: `{x1,y1, x2,y2, width,height, cx,cy,cz}`, where *cx* &amp; *cy* are the shape's center point, *cz* is more of a `transformOriginZ` for 3D projections; for faster processing, you might want to split the path with sub-paths and return the bounding box you know is the largest;
 * **SVGPathCommander.getTotalLength(*pathArray* | *string*)** - will normalize the *pathArray* and return the total length of the shape; this is equivalent to *SVGPathElement.prototype.getTotalLength()* and should work in Node.js; this is a new addition to our library and should be more accurate than the old one `getPathLength` mentioned below as it uses less amount of code and should be more accurate especially with line segments;
-* **SVGPathCommander.getPathLength(*pathArray* | *string*)** - **deprecated** - converts the *pathArray* to curve and returns the total length of the shape; this is also equivalent to *SVGPathElement.prototype.getTotalLength()* and should work faster when your target is already a `curveArray`; 
 * **SVGPathCommander.getPointAtLength(*pathArray* | *string*, *distance*)** - normalizes the *pathArray* and looks into each segment to return an `{x,y}` object which represents a point at the given distance;
 * **SVGPathCommander.splitPath(*string*)** - returns an *Array* of sub-path strings;
 * **SVGPathCommander.fixPath(*string* | *pathArray*)** - checks if a *pathArray* has an unnecessary `Z` segment and returns a new *pathArray* without it;

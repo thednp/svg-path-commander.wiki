@@ -47,6 +47,7 @@ Will return the `pathString` of the current `pathArray` stored in the `instance.
 When using the distribution files, type in "SVGPathCommander." in your browser console and have a look, there are a wide range of tools to play with. Here are some notable utilities:
 
 * **SVGPathCommander.isValidPath(*string*)** - checks if a path string is valid;
+* **SVGPathCommander.getSVGMatrix(transform: *transformObject*): CSSMatrix** returns the *CSSMatrix* (*DOMMatrix* compatible instance) for a given *transformObject*
 * **SVGPathCommander.shapeToPath(*element*, *replace*)** - returns a new `<path>` element from a given `<line>`, `<polyline>`, `<polygon>`, `<rect>`, `<ellipse>`, `<circle>` or `<glyph>` element; the newly created `<path>` element keeps all non-specific attributes like `class`, `fill`, etc.; when the `replace` parameter is `true`, it will replace the target element; you can also create `<path>` elements on the fly by providing the minimum required specific attributes: EG: `SVGPathCommander.shapeToPath({type: 'circle', r: 5, cx: 15, cy:15})`;
 * **SVGPathCommander.parsePathString(*string*)** - returns a *pathArray* which is used by all of ***SVGPathCommander*** processing tools;
 * **SVGPathCommander.pathToAbsolute(*string* | *pathArray*)** - returns a new *pathArray* having all path commands as **absolute** coordinates;

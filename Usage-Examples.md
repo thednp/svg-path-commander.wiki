@@ -1,4 +1,4 @@
-# ES6+ Usage
+# Typescript / ES6+ Usage
 
 Import, initialize and call multiple instance methods, or return the values right away.
 

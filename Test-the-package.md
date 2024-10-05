@@ -1,4 +1,4 @@
-## Run the tests suite (new)
+## Run the tests suite
 * [Download](https://github.com/thednp/svg-path-commander/archive/refs/heads/master.zip) the package from Github;
 * unpack/unzip and open the folder with your editor;
 * open your terminal and navigate to the root of the unpacked folder;

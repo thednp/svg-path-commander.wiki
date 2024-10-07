@@ -2,14 +2,14 @@
 
 The **SVGPathCommander** class comes with most useful public methods, intuitive and easy to use:
 
-### instance.getBBox(*sampleSize*: number | undefined)
-Returns the path bounding box, equivalent to native `path.getBBox()`, but it comes with an additional `sampleSize` parameter to fine tune the accuracy at the expense of performance.
+### instance.getBBox()
+Returns the path bounding box, equivalent to native `path.getBBox()`.
 
-### instance.getTotalLength(*sampleSize*: number | undefined)
-Returns the total path length, equivalent to native `path.getTotalLength()` and comes with an additional `sampleSize` parameter like the above method.
+### instance.getTotalLength()
+Returns the total path length, equivalent to native `path.getTotalLength()`.
 
-### instance.getPointAtLength(*sampleSize*: number | undefined)
-Returns a `{x,y}` point in path stroke at a given length, equivalent to native `path.getPointAtLength()` and comes with an additional `sampleSize` parameter like the above methods.
+### instance.getPointAtLength()
+Returns a `{x,y}` point in path stroke at a given length, equivalent to native `path.getPointAtLength()`.
 
 ### instance.toRelative()
 Converts all path commands of a shape with or without sub-path to ***relative*** values.
@@ -38,6 +38,12 @@ Will call the above `transform()` method to apply a 180deg rotation on the Y axi
 ### instance.toString()
 Will return the `pathString` of the current `PathArray` stored in the `instance.segments` object.
 
+### instance.bbox
+A new **getter** that returns the path bounding box.
+
+### instance.length
+A new **getter** that returns the path total length.
+
 
 ## Instance Options
 * `round` *Number | "off"* - option to enable/disable value rounding for the processing output; the default value is *4* but you can disable rounding the values with `round: "off"`
@@ -62,15 +68,16 @@ When using the distribution files, type in "SVGPathCommander." in your browser c
 * **SVGPathCommander.transformPath(*path*: PathArray | string, *transformObject*: TransformObject)** - returns a new *PathArray* with all segments transformed according to the properties defined in the `transformObject`;
 * **SVGPathCommander.normalizePath(*path*: string | PathArray)** - returns a new *PathArray* with all shorthand path command segments such as `S`, `T` are converted to `C` and `Q` respectively, `V` and `H` to `L`, all in absolute values; the utility is used by `pathToCurve` and `reversePath`;
 * **SVGPathCommander.getDrawDirection(*path*: PathArray)** - converts the *PathArray* to curve and returns *TRUE* if a shape draw direction is **clockwise**, it *should work* for shapes with sub-paths, but it might skew your results, so make sure you split your path and test each sub-path separately;
-* **SVGPathCommander.getPathBBox(*path*: PathArray, *sampleSize*: number | undefined)** - converts the *PathArray* to curve and returns the bounding box of a shape in the form of the following object: `{x1,y1, x2,y2, width,height, cx,cy,cz}`, where *cx* &amp; *cy* are the shape's center point, *cz* is more of a `transformOriginZ` for 3D projections; for faster processing, you might want to split the path with sub-paths and return the bounding box you know is the largest; in addition this method allows you to set a *sampleSize* parameter to increase the accuracy at the cost of performance;
-* **SVGPathCommander.getTotalLength(*path*: PathArray | string, *sampleSize*: number | undefined)** - will normalize the *PathArray* and return the total length of the shape; this is equivalent to *SVGPathElement.prototype.getTotalLength()* and should work in Node.js; the `sampleSize` parameter controls the accuracy;
-* **SVGPathCommander.getPointAtLength(*path*: PathArray | string, *distance*: number, *sampleSize*: number | undefined)** - normalizes the *PathArray* and looks into each segment to return an `{x,y}` object which represents a point at the given `distance`; the `sampleSize` parameter controls the accuracy; 
+* **SVGPathCommander.getPathBBox(*path*: PathArray)** - converts the *PathArray* to curve and returns the bounding box of a shape in the form of the following object: `{x1,y1, x2,y2, width,height, cx,cy,cz}`, where *cx* &amp; *cy* are the shape's center point, *cz* is more of a `transformOriginZ` for 3D projections; for faster processing, you might want to split the path with sub-paths and return the bounding box you know is the largest;
+* **SVGPathCommander.getTotalLength(*path*: PathArray | string)** - will normalize the *PathArray* and return the total length of the shape; this is equivalent to *SVGPathElement.prototype.getTotalLength()* and should work in Node.js;
+* **SVGPathCommander.getPointAtLength(*path*: PathArray | string, *distance*: number)** - normalizes the *PathArray* and looks into each segment to return an `{x,y}` object which represents a point at the given `distance`;
 * **SVGPathCommander.splitPath(*path*: PathArray)** - returns an *Array* comprised of `PathArray` items;
 * **SVGPathCommander.replaceArc(*path*: string | PathArray)** - returns a new normalized `PathArray` in which all *Arc* segments are replaced with *CubicBezier* segments;
 * **SVGPathCommander.fixPath(*path*: string | PathArray)** - checks if a *PathArray* has an unnecessary `Z` segment and returns a new *PathArray* without it;
-* **SVGPathCommander.getPropertiesAtLength(*path*: PathArray | string, *distance*: number, *sampleSize*: number | undefined)** - returns an object with the following properties: the segment in which the distance spans, the index of the segment, the length of the segment and length to the segment; the `sampleSize` parameter controls the accuracy;
-* **SVGPathCommander.getPropertiesAtPoint(*path*: PathArray | string, *point*: { x: number, y: number }, *sampleSize*: number | undefined)** - returns an object with the following properties: the closest point  in stroke, the distance to closest point and the segment which contains the closest point; the `sampleSize` parameter controls the accuracy;
-* **SVGPathCommander.getClosestPoint(*path*: PathArray | string, *point*: { x: number, y: number }, *sampleSize*: number | undefined)** - returns an *{x,y}* object with the coordinates of a point that is closest to a given *{x,y}* point; the `sampleSize` parameter controls the accuracy;
-* **SVGPathCommander.isPointInStroke(*path*: PathArray | string*, *point*: { x: number, y: number }, *sampleSize*: number | undefined)** - checks if a given *{x,y}* point is along the stroke of a path; the `sampleSize` parameter controls the accuracy;
-* **SVGPathCommander.getSegmentOfPoint(*path*: PathArray | string, *point*: { x: number, y: number }, *sampleSize*: number | undefined)** - returns the segment that contains a given *{x,y}* point; the `sampleSize` parameter controls the accuracy;
-* **SVGPathCommander.getSegmentAtLength(*path*: PathArray | string, *distance*: number,  *sampleSize*: number | undefined)** - returns the segment reached by a given distance; the `sampleSize` parameter controls the accuracy.
+* **SVGPathCommander.getPropertiesAtLength(*path*: PathArray | string, *distance*: number)** - returns an object with the following properties: the segment in which the distance spans, the index of the segment, the length of the segment and length to the segment;
+* **SVGPathCommander.getPropertiesAtPoint(*path*: PathArray | string, *point*: { x: number, y: number })** - returns an object with the following properties: the closest point  in stroke, the distance to closest point and the segment which contains the closest point;
+* **SVGPathCommander.getClosestPoint(*path*: PathArray | string, *point*: { x: number, y: number })** - returns an *{x,y}* object with the coordinates of a point that is closest to a given *{x,y}* point;
+* **SVGPathCommander.isPointInStroke(*path*: PathArray | string*, *point*: { x: number, y: number })** - checks if a given *{x,y}* point is along the stroke of a path;
+* **SVGPathCommander.getSegmentOfPoint(*path*: PathArray | string, *point*: { x: number, y: number })** - returns the segment that contains a given *{x,y}* point;
+* **SVGPathCommander.getSegmentAtLength(*path*: PathArray | string, *distance*: number)** - returns the segment reached by a given distance;
+* **SVGPathCommander.pathFactory(*path*: PathArray | string, *distance*: number)** - the most useful utility used by most others and returns the length, the min/max coordinates or a point at a given distance.

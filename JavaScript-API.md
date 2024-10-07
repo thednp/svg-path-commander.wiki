@@ -38,6 +38,9 @@ Will call the above `transform()` method to apply a 180deg rotation on the Y axi
 ### instance.toString()
 Will return the `pathString` of the current `PathArray` stored in the `instance.segments` object.
 
+
+## Instance Getters
+
 ### instance.bbox
 A new **getter** that returns the path bounding box.
 

@@ -14,6 +14,9 @@ Returns a `{x,y}` point in path stroke at a given length, equivalent to native `
 ### instance.toRelative()
 Converts all path commands of a shape with or without sub-path to ***relative*** values.
 
+### instance.toAbsolute()
+Converts all path commands of a shape with or without sub-path to ***absolute*** values.
+
 ### instance.toCurve()
 Will convert all segments of a *SVGPathElement* to ***cubicBezier*** segments; this method will also remove unnecessary `Z` segments.
 
@@ -37,6 +40,9 @@ Will call the above `transform()` method to apply a 180deg rotation on the Y axi
 
 ### instance.toString()
 Will return the `pathString` of the current `PathArray` stored in the `instance.segments` object.
+
+### instance.dispose()
+Will destroy the current instance.
 
 
 ## Instance Getters
@@ -71,14 +77,20 @@ When using the distribution files, type in "SVGPathCommander." in your browser c
 * **SVGPathCommander.transformPath(*path*: PathArray | string, *transformObject*: TransformObject)** - returns a new *PathArray* with all segments transformed according to the properties defined in the `transformObject`;
 * **SVGPathCommander.normalizePath(*path*: string | PathArray)** - returns a new *PathArray* with all shorthand path command segments such as `S`, `T` are converted to `C` and `Q` respectively, `V` and `H` to `L`, all in absolute values; the utility is used by `pathToCurve` and `reversePath`;
 * **SVGPathCommander.getDrawDirection(*path*: PathArray)** - converts the *PathArray* to curve and returns *TRUE* if a shape draw direction is **clockwise**, it *should work* for shapes with sub-paths, but it might skew your results, so make sure you split your path and test each sub-path separately;
-* **SVGPathCommander.getPathBBox(*path*: PathArray)** - converts the *PathArray* to curve and returns the bounding box of a shape in the form of the following object: `{x1,y1, x2,y2, width,height, cx,cy,cz}`, where *cx* &amp; *cy* are the shape's center point, *cz* is more of a `transformOriginZ` for 3D projections; for faster processing, you might want to split the path with sub-paths and return the bounding box you know is the largest;
+* **SVGPathCommander.getPathBBox(*path*: PathArray)** - converts the *PathArray* to curve and returns the bounding box of a shape in the form of the following object: `{x1,y1, x2,y2, width,height, cx,cy,cz}`, where *cx* & *cy* are the shape's center point, *cz* is more of a `transformOriginZ` for 3D projections; for faster processing, you might want to split the path with sub-paths and return the bounding box you know is the largest;
 * **SVGPathCommander.getTotalLength(*path*: PathArray | string)** - will normalize the *PathArray* and return the total length of the shape; this is equivalent to *SVGPathElement.prototype.getTotalLength()* and should work in Node.js;
 * **SVGPathCommander.getPointAtLength(*path*: PathArray | string, *distance*: number)** - normalizes the *PathArray* and looks into each segment to return an `{x,y}` object which represents a point at the given `distance`;
 * **SVGPathCommander.splitPath(*path*: PathArray)** - returns an *Array* comprised of `PathArray` items;
-* **SVGPathCommander.fixPath(*path*: string | PathArray)** - checks if a *PathArray* has an unnecessary `Z` segment and returns a new *PathArray* without it;
+* **SVGPathCommander.fixPath(*path*: string | PathArray)** - checks if a *PathArray* has an unnecessary `Z` segment and removes it in place.
 * **SVGPathCommander.getPropertiesAtLength(*path*: PathArray | string, *distance*: number)** - returns an object with the following properties: the segment in which the distance spans, the index of the segment, the length of the segment and length to the segment;
 * **SVGPathCommander.getPropertiesAtPoint(*path*: PathArray | string, *point*: { x: number, y: number })** - returns an object with the following properties: the closest point  in stroke, the distance to closest point and the segment which contains the closest point;
 * **SVGPathCommander.getClosestPoint(*path*: PathArray | string, *point*: { x: number, y: number })** - returns an *{x,y}* object with the coordinates of a point that is closest to a given *{x,y}* point;
 * **SVGPathCommander.isPointInStroke(*path*: PathArray | string*, *point*: { x: number, y: number })** - checks if a given *{x,y}* point is along the stroke of a path;
 * **SVGPathCommander.getSegmentOfPoint(*path*: PathArray | string, *point*: { x: number, y: number })** - returns the segment that contains a given *{x,y}* point;
-* **SVGPathCommander.getSegmentAtLength(*path*: PathArray | string, *distance*: number)** - returns the segment reached by a given distance.
+* **SVGPathCommander.getSegmentAtLength(*path*: PathArray | string, *distance*: number)** - returns the segment reached by a given distance;
+* **SVGPathCommander.equalizeElements(*path1*: PathArray | string, *path2*: PathArray | string)** - equalizes two path elements for morphing; returns a tuple of two equalized *MorphPathArrays*; (Note: This is an alias for equalizeSegments);
+* **SVGPathCommander.equalizePaths(*path1*: PathArray | string, *path2*: PathArray | string, *options*: PathsEqualizationOptions)** - equalizes two paths for morphing, supports multi-subpath paths; returns a tuple of two equalized *MorphPathArrays*;
+* **SVGPathCommander.equalizeSegments(*path1*: PathArray | string, *path2*: PathArray | string, *options*: EqualizationOptions)** - equalizes two single-subpath paths for morphing; returns a tuple of two equalized *MorphPathArrays*;
+* **SVGPathCommander.pathsIntersection(*path1*: string | PathArray, *path2*: string | PathArray)** - returns an array of intersection points between two paths;
+* **SVGPathCommander.boundingBoxIntersect(*a*: BBoxMaxima, *b*: BBoxMaxima)** - checks if two bounding boxes intersect;
+* **SVGPathCommander.isPointInsideBBox(*bbox*: BBoxMaxima, *point*: PointTuple)** - checks if a point is inside or on the edge of a bounding box;
